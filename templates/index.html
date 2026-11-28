@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="card">
+    <h1>Password Strength Checker</h1>
+    <p class="subtitle">Powered by a trained LightGBM machine&nbsp;learning model</p>
+
+    <form id="strength-form" autocomplete="off">
+      <div class="field">
+        <input type="password" id="password" name="password" placeholder="Enter a password" required>
+        <button type="button" id="toggle" class="toggle" aria-label="Show password">Show</button>
+      </div>
+
+      <div class="meter">
+        <div class="meter-bar" id="meter-bar"></div>
+      </div>
+
+      <div class="verdict" id="verdict">
+        <span class="dot" id="dot"></span>
+        <span id="verdict-text">Start typing to check strength</span>
+      </div>
+
+      <div class="confidence" id="confidence"></div>
+
+      <button type="submit" class="btn">Check Strength</button>
+    </form>
+
+    <div class="rules" id="rules">
+      <span data-rule="length">At least 8 characters</span>
+      <span data-rule="upper">Uppercase letter (A&#8209;Z)</span>
+      <span data-rule="lower">Lowercase letter (a&#8209;z)</span>
+      <span data-rule="digit">Number (0&#8209;9)</span>
+      <span data-rule="special">Special character (!@#$&#8230;)</span>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

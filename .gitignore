@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Test / preview screenshots (not part of the app)
+output_*.png
+
+# OS / editor
+Thumbs.db
+.DS_Store
